@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enxerga+ — Sistema de Acessibilidade</title>
+  <meta name="description" content="Assistente inteligente de acessibilidade visual com IA, sintetizador de voz e leitor de objetos para deficientes visuais.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome Icons for High Contrast Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Main App Shell Mobile Frame -->
+  <main class="app-container" id="app">
+
+    <!-- ==================== SCREEN 1: SPLASH ==================== -->
+    <section class="screen active" id="screen-splash" aria-label="Tela de boas-vindas Enxerga+">
+      <div class="splash-logo-box">
+        <i class="fa-solid fa-eye"></i>
+      </div>
+      <h1 class="splash-title">Enxerga+</h1>
+      <p class="splash-desc">
+        Câmera, IA e voz para ajudar você a enxergar o mundo.
+      </p>
+      
+      <button class="btn-primary" id="btn-start-splash" aria-label="Entrar no aplicativo Enxerga+">
+        <i class="fa-solid fa-camera"></i>
+        <span>Iniciar Assistente</span>
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 2: LOGIN ==================== -->
+    <section class="screen" id="screen-login" aria-label="Tela de login">
+      <div class="header-bar">
+        <h2 class="screen-title"><i class="fa-solid fa-user-lock"></i> Entrar no Enxerga+</h2>
+      </div>
+      <p class="subtitle">Use sua voz ou toque para acessar sua conta.</p>
+
+      <button class="btn-primary" id="btn-login-voice" style="margin-bottom: 1.5rem;" aria-label="Entrar por comando de voz. Diga Entrar para continuar">
+        <i class="fa-solid fa-microphone"></i>
+        <div style="display: flex; flex-direction: column; text-align: left;">
+          <span>Entrar por voz</span>
+          <small style="font-weight: 500; font-size: 0.75rem; opacity: 0.9;">Diga "Entrar" para continuar</small>
+        </div>
+      </button>
+
+      <form id="login-form" onsubmit="event.preventDefault(); switchScreen('screen-home');">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Seu e-mail</label>
+          <input type="email" id="login-email" class="form-input" placeholder="seuemail@exemplo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Sua senha</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-login-submit" aria-label="Entrar na conta">
+          <span>Entrar</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 1.25rem;">
+        <a href="#" class="text-link" onclick="speakText('Em breve cadastro de novas contas'); return false;">Ainda não tenho uma conta</a>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: HOME MENU ==================== -->
+    <section class="screen" id="screen-home" aria-label="Menu principal">
+      <div class="header-bar">
+        <h2 class="screen-title"><i class="fa-solid fa-eye"></i> Enxerga+</h2>
+        <span class="badge-status" id="home-voice-status"><i class="fa-solid fa-microphone"></i> Voz ativa</span>
+      </div>
+
+      <p class="subtitle">
+        Seu assistente para enxergar. Use câmera, IA ou sua voz para identificar, ler e encontrar informações.
+      </p>
+
+      <!-- Feature Buttons -->
+      <button class="feature-card" onclick="openVisionFeature('object')" aria-label="Identificar objeto. Descubra o que está ao redor">
+        <div class="feature-card-content">
+          <div class="feature-icon-box"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="feature-info">
+            <span class="feature-title">Identificar objeto</span>
+            <span class="feature-desc">Descubra o que está ao redor</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
+      </button>
+
+      <button class="feature-card" onclick="openVisionFeature('text')" aria-label="Ler texto ou placa. Leia textos e placas em voz alta">
+        <div class="feature-card-content">
+          <div class="feature-icon-box"><i class="fa-solid fa-font"></i></div>
+          <div class="feature-info">
+            <span class="feature-title">Ler texto ou placa</span>
+            <span class="feature-desc">Leia textos e placas em voz alta</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
+      </button>
+
+      <button class="feature-card" onclick="openVisionFeature('medicine')" aria-label="Reconhecer remédio. Nome, dosagem e validade">
+        <div class="feature-card-content">
+          <div class="feature-icon-box"><i class="fa-solid fa-pills"></i></div>
+          <div class="feature-info">
+            <span class="feature-title">Reconhecer remédio</span>
+            <span class="feature-desc">Nome, dosagem e validade</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
+      </button>
+
+      <button class="feature-card" onclick="openVisionFeature('menu')" aria-label="Ler cardápio. Ouça pratos e preços">
+        <div class="feature-card-content">
+          <div class="feature-icon-box"><i class="fa-solid fa-utensils"></i></div>
+          <div class="feature-info">
+            <span class="feature-title">Ler cardápio</span>
+            <span class="feature-desc">Ouça pratos e preços</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
+      </button>
+
+      <button class="feature-card" onclick="openVisionFeature('agenda')" aria-label="Agenda por voz. Consulte sua agenda escolar ou de tarefas">
+        <div class="feature-card-content">
+          <div class="feature-icon-box"><i class="fa-solid fa-calendar-days"></i></div>
+          <div class="feature-info">
+            <span class="feature-title">Agenda por voz</span>
+            <span class="feature-desc">Consulte sua agenda escolar</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
+      </button>
+
+      <!-- Bottom Actions Grid -->
+      <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+        <button class="feature-card" style="margin-bottom: 0;" onclick="switchScreen('screen-settings')" aria-label="Configurações de acessibilidade">
+          <div class="feature-card-content">
+            <div class="feature-icon-box" style="width: 38px; height: 38px; font-size: 1.1rem;"><i class="fa-solid fa-sliders"></i></div>
+            <span class="feature-title" style="font-size: 0.95rem;">Acessibilidade</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Emergency SOS Card -->
+      <button class="btn-sos" onclick="switchScreen('screen-sos')" aria-label="Botão de emergência SOS e Localização. Envie sua localização em caso de ajuda">
+        <div class="btn-sos-text">
+          <span class="btn-sos-title">⚠️ SOS / localização</span>
+          <span class="btn-sos-sub">Envie sua localização</span>
+        </div>
+        <div class="btn-sos-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 4: IDENTIFICAR OBJETO / IA ==================== -->
+    <section class="screen" id="screen-vision" aria-label="Tela de identificação com câmera e IA">
+      <div class="header-bar">
+        <button class="btn-back" onclick="switchScreen('screen-home')" aria-label="Voltar para o menu principal">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span id="vision-back-label">Voltar</span>
+        </button>
+        <h2 class="screen-title" id="vision-screen-title">Identificar objeto</h2>
+      </div>
+
+      <p class="subtitle" id="vision-instruction">Aponte a câmera para o que deseja identificar.</p>
+
+      <!-- Viewfinder Câmera -->
+      <div class="camera-viewfinder">
+        <video id="camera-feed" class="camera-video" autoplay playsinline muted></video>
+        <div class="camera-target-frame">
+          <i class="fa-solid fa-expand target-icon" style="color: var(--primary-yellow);"></i>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="result-card" id="vision-result-card">
+        <div class="result-header">
+          <span class="badge-yellow">IDENTIFICADO</span>
+          <button class="btn-icon-round" onclick="captureAndAnalyze()" aria-label="Capturar imagem e analisar novamente">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+
+        <h3 class="result-title" id="result-item-title">Garrafa de água</h3>
+        <p class="result-quote" id="result-item-desc">"Isso é uma garrafa de água."</p>
+
+        <button class="btn-primary" id="btn-repeat-audio" onclick="repeatVisionSpeech()" aria-label="Ouvir novamente a descrição em voz alta">
+          <i class="fa-solid fa-volume-high"></i>
+          <span>Ouvir novamente</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: SOS / LOCALIZAÇÃO ==================== -->
+    <section class="screen" id="screen-sos" aria-label="Tela de socorro e localização SOS">
+      <div class="header-bar">
+        <button class="btn-back" onclick="switchScreen('screen-home')" aria-label="Voltar ao menu principal">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Voltar</span>
+        </button>
+        <h2 class="screen-title" style="color: var(--sos-red);"><i class="fa-solid fa-shield-halved"></i> SOS / Localização</h2>
+      </div>
+
+      <p class="subtitle">Peça ajuda imediata e envie sua localização.</p>
+
+      <!-- Big Red SOS Trigger -->
+      <button class="sos-big-alert-btn" id="btn-trigger-sos" onclick="triggerSOSAlert()" aria-label="Enviar SOS. Toque duas vezes ou diga SOS para pedir socorro imediato">
+        <i class="fa-solid fa-triangle-exclamation" style="font-size: 3rem;"></i>
+        <span style="font-size: 1.6rem; font-weight: 800;">Enviar SOS</span>
+        <small style="opacity: 0.9; font-weight: 500;">Toque duas vezes ou diga "SOS"</small>
+      </button>
+
+      <!-- Location Card -->
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="info-card-title">Localização encontrada</div>
+          <div class="info-card-value" id="sos-location-text">GPS ativo • Curitiba, PR</div>
+        </div>
+      </div>
+
+      <!-- Emergency Contact Card -->
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fa-solid fa-address-book"></i></div>
+        <div>
+          <div class="info-card-title">Contato de emergência</div>
+          <div class="info-card-value">Maria • mãe • (41) 99999-0000</div>
+        </div>
+      </div>
+
+      <button class="btn-back" style="width: 100%; justify-content: center; margin-top: 0.5rem;" onclick="cancelSOSAlert()" aria-label="Cancelar envio de alerta SOS">
+        Cancelar envio
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 6: ACESSIBILIDADE ==================== -->
+    <section class="screen" id="screen-settings" aria-label="Configurações de Acessibilidade">
+      <div class="header-bar">
+        <button class="btn-back" onclick="switchScreen('screen-home')" aria-label="Voltar para a home">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Voltar</span>
+        </button>
+        <h2 class="screen-title"><i class="fa-solid fa-sliders"></i> Acessibilidade</h2>
+      </div>
+
+      <p class="subtitle">Ajuste o Enxerga+ para ficar confortável e fácil de usar.</p>
+
+      <!-- Setting 1: Alto Contraste -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-title">Alto contraste</span>
+          <span class="setting-desc">Contraste máximo em toda a interface</span>
+        </div>
+        <label class="toggle-switch" aria-label="Alternar alto contraste">
+          <input type="checkbox" id="toggle-high-contrast" onchange="toggleHighContrast(this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Setting 2: Tamanho da Fonte -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-title">Tamanho da fonte</span>
+          <span class="setting-desc">Textos e rótulos maiores</span>
+        </div>
+        <select class="select-box" id="select-font-size" onchange="changeFontSize(this.value)" aria-label="Selecionar tamanho da fonte">
+          <option value="normal">Padrão</option>
+          <option value="large" selected>Grande</option>
+          <option value="xlarge">Extra Grande</option>
+        </select>
+      </div>
+
+      <!-- Setting 3: Comando de Voz -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-title">Comando de voz</span>
+          <span class="setting-desc">Ative o app falando "Enxerga"</span>
+        </div>
+        <label class="toggle-switch" aria-label="Alternar modo de comando por voz">
+          <input type="checkbox" id="toggle-voice-cmd" checked onchange="toggleVoiceCommand(this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Setting 4: Velocidade da Fala -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-title">Velocidade da fala</span>
+          <span class="setting-desc">Controle a velocidade da leitura</span>
+        </div>
+        <select class="select-box" id="select-speech-rate" onchange="changeSpeechRate(this.value)" aria-label="Selecionar velocidade da fala">
+          <option value="1.0">1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5" selected>1.5x</option>
+          <option value="2.0">2.0x</option>
+        </select>
+      </div>
+
+      <div style="margin-top: 1.5rem; text-align: center; color: var(--accent-green); font-size: 0.85rem; font-weight: 700;">
+        <i class="fa-solid fa-circle-check"></i> Alterações salvas automaticamente
+      </div>
+    </section>
+
+    <!-- Global Voice Command Footer Bar -->
+    <div class="voice-bar" id="global-voice-bar">
+      <div class="mic-waves">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+      <span class="voice-text" id="voice-status-text">Fale um comando ou toque na tela</span>
+      <button class="btn-icon-round" id="btn-toggle-mic" onclick="toggleGlobalSpeechRecognition()" aria-label="Ativar ou desativar microfone de comando por voz">
+        <i class="fa-solid fa-microphone" id="mic-icon"></i>
+      </button>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
